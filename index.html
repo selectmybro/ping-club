@@ -47,13 +47,15 @@
         "openingHours": "Mo-Su 00:00-23:59"
       }
     </script>
-    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="motion.css?v=1" />
     <script defer src="app.js?v=2"></script>
+    <script defer src="motion.js?v=1"></script>
   </head>
   <body>
     <header id="top">
       <div class="wrap bar">
-        <a class="logo" href="#top">PING</a>
+        <a class="logo" href="#top" aria-label="PING">PING</a>
         <nav id="nav">
           <a href="#club">О клубе</a><a href="#zones">Зоны</a
           ><a href="#prices">Тарифы</a><a href="#contacts">Контакты</a>
@@ -107,9 +109,12 @@
     </header>
     <main>
       <section id="club">
-        <div class="scene"></div>
+        <div class="scene" aria-hidden="true"></div>
+        <canvas id="atmosphere" aria-hidden="true"></canvas>
         <div class="wrap hero">
-          <div class="kicker">Компьютерный клуб</div>
+          <div class="kicker">
+            <span><span>Компьютерный</span> <span>клуб</span></span>
+          </div>
           <h1 aria-label="PING — компьютерный клуб в Москве">
             PING<span></span>
           </h1>
@@ -135,8 +140,11 @@
             Москва, ул. Фотиевой, 3
           </div>
           <p>
-            27 игровых ПК, Bootcamp с RTX 3070 и 240&nbsp;Гц,<br />
-            лаунж-зона с PS5 и 55″ 4K TV.
+            <span data-stat>27</span> игровых ПК, Bootcamp с RTX 3070 и
+            <span class="measure"><span data-stat>240</span>&nbsp;Гц,</span
+            ><br />
+            лаунж-зона с PS5 и
+            <span class="measure"><span data-stat>55</span>″</span> 4K TV.
           </p>
           <div class="offer">
             <strong>ПК от 140 ₽/час</strong
@@ -310,7 +318,7 @@
                 <line x1="8" x2="16" y1="21" y2="21" />
                 <line x1="12" x2="12" y1="17" y2="21" />
               </svg>
-              22 ПК</span
+              <span><span data-stat>22</span> ПК</span></span
             >
             <div>
               <h3>Общий зал</h3>
@@ -360,11 +368,14 @@
                 <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
                 <circle cx="9" cy="7" r="4" />
               </svg>
-              5 ПК</span
+              <span><span data-stat>5</span> ПК</span></span
             >
             <div>
               <h3>Bootcamp</h3>
-              <p>5 мест для команды. Видеокарты RTX 3070 и мониторы 240 Гц.</p>
+              <p>
+                5 мест для команды. Видеокарты RTX 3070 и мониторы
+                <span class="measure"><span data-stat>240</span> Гц.</span>
+              </p>
               <button data-zone="1">
                 Выбрать зону
                 <svg
@@ -417,7 +428,11 @@
             >
             <div>
               <h3>ТВ-зона</h3>
-              <p>PlayStation 5 и телевизор 55″ 4K. От 330 ₽ за час в зоне.</p>
+              <p>
+                PlayStation 5 и телевизор
+                <span class="measure"><span data-stat>55</span>″</span> 4K. От
+                330 ₽ за час в зоне.
+              </p>
               <button data-zone="2">
                 Выбрать зону
                 <svg
@@ -688,7 +703,8 @@
       </section>
     </main>
     <footer class="wrap">
-      <a class="logo" href="#top">PING</a><a href="#top">Наверх ↑</a>
+      <a class="logo" href="#top" aria-label="PING">PING</a
+      ><a href="#top">Наверх ↑</a>
     </footer>
     <div class="dock" role="navigation" aria-label="Быстрые действия">
       <a href="tel:+79652677033">Позвонить</a

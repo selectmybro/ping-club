@@ -1,0 +1,303 @@
+/* The canvas sits above the dark photo gradient and below every control. */
+#atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (max-width: 740px) {
+  #atmosphere {
+    height: 270px;
+  }
+}
+.measure {
+  white-space: nowrap;
+}
+[data-stat] {
+  display: inline-block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.logo,
+h1,
+.btn,
+.dock .primary,
+#list button,
+nav a {
+  position: relative;
+}
+:is(button, a):focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 22px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+@keyframes glitch {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+    clip-path: inset(20% 0 68%);
+    translate: -0.045em 0;
+  }
+  27% {
+    clip-path: inset(63% 0 23%);
+    translate: 0.055em 0;
+  }
+  42% {
+    opacity: 0;
+  }
+  62% {
+    opacity: 0.8;
+    clip-path: inset(41% 0 50%);
+    translate: -0.035em 0;
+  }
+  82% {
+    clip-path: inset(76% 0 18%);
+    translate: 0.02em 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kicker span span {
+    display: inline-block;
+  }
+  .kicker span span:last-child {
+    --delay: 70ms;
+  }
+  h1 {
+    --delay: 140ms;
+    --rise: 0.22em;
+  }
+  .address {
+    --delay: 220ms;
+  }
+  .hero p {
+    --delay: 270ms;
+  }
+  .offer {
+    --delay: 320ms;
+  }
+  .actions {
+    --delay: 370ms;
+  }
+  .award,
+  .slides {
+    --delay: 420ms;
+  }
+  .kicker span span,
+  h1,
+  .address,
+  .hero p,
+  .offer,
+  .actions,
+  .award,
+  .slides,
+  .reveal {
+    animation: rise 620ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms)
+      backwards;
+  }
+  /* Show focused controls immediately, without restarting on blur. */
+  .reveal:focus-within,
+  #book:target {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+  @media (min-width: 741px) {
+    .cards article:nth-child(2),
+    .perks span:nth-child(2),
+    .cols iframe {
+      --delay: 75ms;
+    }
+    .cards article:nth-child(3),
+    .perks span:nth-child(3) {
+      --delay: 150ms;
+    }
+  }
+  h1 span {
+    position: relative;
+  }
+  h1 span::before,
+  .primary.btn::before,
+  .dock .primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      0 0 12px #afff293d,
+      0 0 32px #a5ff2026;
+    animation: breathe 3.6s ease-in-out infinite;
+  }
+  h1 span::before {
+    box-shadow:
+      0 0 0.13em #afff29bb,
+      0 0 0.42em #a5ff208f;
+    animation-duration: 2.9s;
+  }
+  .btn:active,
+  .slides button:active,
+  .stepper button:active {
+    scale: 0.97;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .scene {
+    /* Extra bleed leaves room to tilt, even at the two sides of the image. */
+    transform: perspective(1600px) scale(1.036)
+      translate3d(var(--pan-x, 0%), var(--pan-y, 0%), 0)
+      rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  }
+  :is(.logo, h1):hover::before,
+  :is(.logo, h1):hover::after {
+    position: absolute;
+    inset: 0;
+    content: "PING";
+    color: #56faff;
+    pointer-events: none;
+    animation: glitch 380ms steps(1) both;
+  }
+  :is(.logo, h1):hover::after {
+    color: var(--lime);
+    animation-direction: reverse;
+    animation-delay: 35ms;
+  }
+  nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -6px;
+    height: 2px;
+    background: var(--lime);
+    box-shadow: 0 0 9px #afff2980;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms;
+  }
+  nav a:hover::after {
+    transform: scaleX(1);
+  }
+  .btn:hover,
+  .slides button:hover {
+    box-shadow: 0 0 26px #afff293d;
+    transform: translateY(-2px);
+  }
+  .arrow-up-right,
+  #list button::after {
+    transition: transform 250ms;
+  }
+  :is(a, button):hover .arrow-up-right,
+  #list button:hover::after {
+    transform: translate(2px, -2px);
+  }
+
+  /* A masked rim follows the pointer without covering the photo or hit area. */
+  .cards article,
+  #list button {
+    --edge: 174 255 48;
+    --radius: 315px;
+    transition:
+      transform 300ms ease,
+      box-shadow 300ms,
+      border-color 300ms,
+      color 200ms;
+  }
+  .cards article:nth-child(2) {
+    --edge: 82 204 255;
+  }
+  .cards article:nth-child(3) {
+    --edge: 198 133 255;
+  }
+  #list button {
+    --radius: 180px;
+  }
+  .cards article:hover,
+  #list button:hover {
+    border-color: rgb(var(--edge) / 35%);
+    transform: translateY(-6px);
+    box-shadow:
+      0 16px 32px #0006,
+      0 0 25px rgb(var(--edge) / 9%);
+  }
+  #list button:hover {
+    transform: translateY(-3px);
+  }
+  .cards article::before,
+  #list button::before,
+  .cards article::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms;
+    background: radial-gradient(
+      circle var(--radius) at var(--x, 50%) var(--y, 0%),
+      rgb(var(--edge) / 12%),
+      transparent
+    );
+  }
+  @supports (mask-composite: exclude) {
+    .cards article::before,
+    #list button::before {
+      padding: 2px;
+      background: radial-gradient(
+        circle var(--radius) at var(--x, 50%) var(--y, 0%),
+        #fff,
+        rgb(var(--edge)) 24%,
+        rgb(var(--edge) / 66%) 52%,
+        transparent
+      );
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+  }
+  .cards article:hover::before,
+  #list button:hover::before,
+  .cards article:hover::after {
+    opacity: 1;
+  }
+  .cards img {
+    transform-origin: bottom;
+    transition: transform 550ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .cards article:hover img {
+    transform: scale(1.045);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #atmosphere {
+    display: none;
+  }
+  .primary:hover {
+    transform: none;
+  }
+}
