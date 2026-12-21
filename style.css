@@ -765,3 +765,255 @@ footer {
     transition: none !important;
   }
 }
+.offer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 24px;
+  font-size: clamp(20px, 1.6vw, 26px);
+  font-weight: 700;
+}
+.offer button {
+  font: inherit;
+  color: var(--lime);
+  border-left: 1px solid #ffffff52;
+  padding-left: 20px;
+  min-height: 44px;
+}
+.offer button:hover {
+  color: white;
+}
+.hero p {
+  margin: 18px 0 10px;
+}
+.award {
+  margin-top: 30px;
+}
+.award a:hover {
+  text-decoration: underline;
+}
+#caption {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #ddd;
+  background: #101114b8;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.note,
+.explain {
+  color: #c1c3c6;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.note {
+  margin: -16px 0 24px;
+  font-size: 14px;
+}
+.explain {
+  margin-top: 12px;
+  font-size: 15px;
+}
+form small a {
+  color: var(--lime);
+}
+.stepper button {
+  width: 44px;
+  height: 44px;
+}
+#breakdown {
+  margin-top: 2px;
+  font-weight: 400;
+}
+#breakdown:empty {
+  display: none;
+}
+#list .night {
+  border: 1px solid #afff2950;
+  background: #afff2910;
+  padding: 18px 14px;
+  border-radius: 12px;
+  margin-top: 8px;
+  font-weight: 700;
+  gap: 8px;
+}
+#list .night small {
+  margin-top: 4px;
+  font-weight: 500;
+  color: #cacdc4;
+}
+#list .night b {
+  color: var(--lime);
+  font-size: 20px;
+}
+#list .night:hover {
+  background: #afff291c;
+}
+.dock {
+  display: none;
+}
+article {
+  display: flex;
+  flex-direction: column;
+}
+article div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+article button {
+  margin-top: auto;
+  min-height: 44px;
+  align-self: start;
+}
+article img {
+  min-height: 0;
+}
+#menu {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  margin-right: -10px;
+}
+@media (max-width: 740px) {
+  .hero {
+    padding-top: 222px;
+  }
+  .hero p {
+    margin: 12px 0 4px;
+  }
+  .offer {
+    font-size: clamp(15px, 4.6vw, 20px);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .offer button {
+    padding-left: 12px;
+  }
+  .bar .outline,
+  .slides button {
+    height: 44px;
+  }
+  .slides button {
+    width: 44px;
+  }
+  .slides {
+    top: 155px;
+  }
+  .bar {
+    gap: 10px;
+  }
+  .award {
+    margin-top: 18px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .note {
+    margin-top: -8px;
+  }
+  .dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 6;
+    border-top: 1px solid #ffffff25;
+    background: #0b0c0ef5;
+    padding: 8px 3% calc(8px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .dock a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 5px;
+    border-radius: 8px;
+  }
+  .dock .primary {
+    padding: 0 12px;
+  }
+  body {
+    padding-bottom: calc(62px + env(safe-area-inset-bottom));
+  }
+  html {
+    scroll-padding-bottom: 84px;
+  }
+  body:has(input:focus, select:focus) .dock {
+    display: none;
+  }
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 8px;
+    margin: 18px 0;
+  }
+  form {
+    padding: 16px;
+  }
+  input,
+  select {
+    padding: 0 4px;
+    font-size: 14px;
+  }
+  #caption {
+    font-size: 12px;
+  }
+  #list .night small {
+    font-size: 12px;
+  }
+  .slides .track {
+    width: 32px;
+  }
+  .total {
+    padding: 14px 0;
+  }
+}
+@media (max-width: 430px) {
+  .fields:last-of-type {
+    grid-template-columns: 1fr;
+  }
+  .fields:has(#tel) {
+    grid-template-columns: 1fr;
+  }
+  #rate {
+    font-size: 13px;
+  }
+  .bar .outline {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 360px) {
+  .dock {
+    font-size: 12px;
+  }
+  .dock .primary {
+    padding: 0 6px;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .award {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .offer {
+    gap: 8px;
+  }
+  .offer button {
+    padding-left: 8px;
+  }
+  .bar {
+    gap: 6px;
+  }
+}
+.dock[hidden] {
+  display: none;
+}

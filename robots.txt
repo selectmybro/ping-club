@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://selectmybro.github.io/ping-club/sitemap.xml

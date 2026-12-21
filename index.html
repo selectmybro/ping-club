@@ -4,9 +4,51 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0b0c0d" />
-    <title>PING — компьютерный клуб 24/7 в Москве на Фотиевой, 3</title>
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="app.js"></script>
+    <title>Компьютерный клуб PING в Москве — 24/7, от 140 ₽/час</title>
+    <meta
+      name="description"
+      content="PING у Воробьёвых гор, Москва, ул. Фотиевой, 3. 27 ПК, Bootcamp с RTX 3070 и 240 Гц, PS5. Час на ПК — 140 ₽, ночь — 600 ₽. Заявки в WhatsApp."
+    />
+    <link rel="canonical" href="https://selectmybro.github.io/ping-club/" />
+    <link rel="icon" href="assets/icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta
+      property="og:title"
+      content="Компьютерный клуб PING в Москве — 24/7, от 140 ₽/час"
+    />
+    <meta
+      property="og:description"
+      content="PING у Воробьёвых гор, Москва, ул. Фотиевой, 3. 27 ПК, Bootcamp с RTX 3070 и 240 Гц, PS5. Час на ПК — 140 ₽, ночь — 600 ₽. Заявки в WhatsApp."
+    />
+    <meta
+      property="og:url"
+      content="https://selectmybro.github.io/ping-club/"
+    />
+    <meta
+      property="og:image"
+      content="https://selectmybro.github.io/ping-club/assets/share.jpg"
+    />
+    <meta property="og:image:alt" content="Визуализация игрового зала PING" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Компьютерный клуб PING",
+        "url": "https://selectmybro.github.io/ping-club/",
+        "telephone": "+79652677033",
+        "sameAs": ["https://vk.com/ping_smotra"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Москва",
+          "streetAddress": "ул. Фотиевой, д. 3, цокольный этаж",
+          "addressCountry": "RU"
+        },
+        "openingHours": "Mo-Su 00:00-23:59"
+      }
+    </script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script defer src="app.js?v=2"></script>
   </head>
   <body>
     <header id="top">
@@ -21,7 +63,6 @@
           ><svg
             aria-hidden="true"
             class="phone"
-            class="lucide lucide-phone"
             xmlns="http://www.w3.org/2000/svg"
             width="24"
             height="24"
@@ -37,7 +78,7 @@
             />
           </svg>
           +7 (965) 267-70-33</a
-        ><a class="outline btn" href="#book">Забронировать</a
+        ><a class="outline btn" href="#book">Заявка на бронь</a
         ><button
           id="menu"
           aria-label="Меню"
@@ -47,7 +88,6 @@
           <svg
             aria-hidden="true"
             class="menu"
-            class="lucide lucide-menu"
             xmlns="http://www.w3.org/2000/svg"
             width="24"
             height="24"
@@ -70,12 +110,13 @@
         <div class="scene"></div>
         <div class="wrap hero">
           <div class="kicker">Компьютерный клуб</div>
-          <h1>PING<span></span></h1>
+          <h1 aria-label="PING — компьютерный клуб в Москве">
+            PING<span></span>
+          </h1>
           <div class="address">
             <svg
               aria-hidden="true"
               class="map-pin"
-              class="lucide lucide-map-pin"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -94,16 +135,19 @@
             Москва, ул. Фотиевой, 3
           </div>
           <p>
-            27 мощных ПК, Bootcamp на RTX 3070 и 240&nbsp;Гц,<br />
+            27 игровых ПК, Bootcamp с RTX 3070 и 240&nbsp;Гц,<br />
             лаунж-зона с PS5 и 55″ 4K TV.
           </p>
+          <div class="offer">
+            <strong>ПК от 140 ₽/час</strong
+            ><button id="night">Ночь за 600 ₽ ↗</button>
+          </div>
           <div class="actions">
             <a href="#book" class="btn primary"
-              >Забронировать место
+              >Запросить бронь
               <svg
                 aria-hidden="true"
                 class="arrow-up-right"
-                class="lucide lucide-arrow-up-right"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -121,7 +165,6 @@
               ><svg
                 aria-hidden="true"
                 class="calculator"
-                class="lucide lucide-calculator"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -150,7 +193,6 @@
             <svg
               aria-hidden="true"
               class="star"
-              class="lucide lucide-star"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -165,11 +207,17 @@
                 d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"
               />
             </svg>
-            <b>4.5</b> Яндекс Карты <i></i>
+            <b>4.5</b>
+            <a
+              href="https://yandex.ru/maps/213/moscow/?text=PING%20Москва%20Фотиевой%203"
+              target="_blank"
+              rel="noopener"
+              >Яндекс Карты</a
+            >
+            <i></i>
             <svg
               aria-hidden="true"
               class="trophy"
-              class="lucide lucide-trophy"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -192,13 +240,13 @@
             Хорошее место 2026
           </div>
           <div class="slides">
+            <small id="caption">Визуализация клуба</small>
             <span id="counter" aria-live="polite">01</span>
             <div class="track"><div></div></div>
-            04<button aria-label="Предыдущее фото" data-step="-1">
+            04<button aria-label="Предыдущее изображение" data-step="-1">
               <svg
                 aria-hidden="true"
                 class="arrow-left"
-                class="lucide lucide-arrow-left"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -212,11 +260,10 @@
                 <path d="m12 19-7-7 7-7" />
                 <path d="M19 12H5" />
               </svg></button
-            ><button aria-label="Следующее фото" data-step="1">
+            ><button aria-label="Следующее изображение" data-step="1">
               <svg
                 aria-hidden="true"
                 class="arrow-right"
-                class="lucide lucide-arrow-right"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -236,16 +283,19 @@
       </section>
       <section class="wrap block" id="zones">
         <h2>Зоны и железо</h2>
+        <p class="note">
+          На изображениях — визуализации, а не фотографии клуба.
+        </p>
         <div class="cards">
           <article>
             <img
+              loading="lazy"
               alt="Игровые компьютеры общего зала"
               src="assets/0.webp"
             /><span
               ><svg
                 aria-hidden="true"
                 class="monitor"
-                class="lucide lucide-monitor"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -264,13 +314,12 @@
             >
             <div>
               <h3>Общий зал</h3>
-              <p>Для одиночных игр и каток с друзьями.</p>
+              <p>22 места. Можно подключить свою мышь и клавиатуру.</p>
               <button data-zone="0">
                 Выбрать зону
                 <svg
                   aria-hidden="true"
                   class="arrow-up-right"
-                  class="lucide lucide-arrow-up-right"
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
                   height="24"
@@ -288,11 +337,14 @@
             </div>
           </article>
           <article>
-            <img alt="Командная зона Bootcamp" src="assets/1.webp" /><span
+            <img
+              loading="lazy"
+              alt="Командная зона Bootcamp"
+              src="assets/1.webp"
+            /><span
               ><svg
                 aria-hidden="true"
                 class="users"
-                class="lucide lucide-users"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -312,13 +364,12 @@
             >
             <div>
               <h3>Bootcamp</h3>
-              <p>Для командных каток. RTX 3070 и 240 Гц.</p>
+              <p>5 мест для команды. Видеокарты RTX 3070 и мониторы 240 Гц.</p>
               <button data-zone="1">
                 Выбрать зону
                 <svg
                   aria-hidden="true"
                   class="arrow-up-right"
-                  class="lucide lucide-arrow-up-right"
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
                   height="24"
@@ -337,13 +388,13 @@
           </article>
           <article>
             <img
+              loading="lazy"
               alt="Лаунж с консолью и телевизором"
               src="assets/2.webp"
             /><span
               ><svg
                 aria-hidden="true"
                 class="gamepad-2"
-                class="lucide lucide-gamepad-2"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -366,13 +417,12 @@
             >
             <div>
               <h3>ТВ-зона</h3>
-              <p>PlayStation 5, диван и 55″ 4K TV.</p>
+              <p>PlayStation 5 и телевизор 55″ 4K. От 330 ₽ за час в зоне.</p>
               <button data-zone="2">
                 Выбрать зону
                 <svg
                   aria-hidden="true"
                   class="arrow-up-right"
-                  class="lucide lucide-arrow-up-right"
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
                   height="24"
@@ -395,7 +445,6 @@
             ><svg
               aria-hidden="true"
               class="mouse"
-              class="lucide lucide-mouse"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -414,7 +463,6 @@
             ><svg
               aria-hidden="true"
               class="user-round"
-              class="lucide lucide-user-round"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -433,7 +481,6 @@
             ><svg
               aria-hidden="true"
               class="pizza"
-              class="lucide lucide-pizza"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -461,7 +508,11 @@
         <div class="cols">
           <div id="list"></div>
           <form id="book">
-            <h3>Быстрая бронь</h3>
+            <h3>Заявка на бронь</h3>
+            <p class="explain">
+              Отправьте заявку в WhatsApp. Администратор проверит свободные
+              места и подтвердит бронь в чате.
+            </p>
             <div class="fields">
               <label
                 >Зона<select id="zone">
@@ -505,14 +556,14 @@
               /></label>
             </div>
             <div class="row total">
-              Итого <output id="sum" aria-live="polite"></output>
+              <span>Итого<small id="breakdown"></small></span>
+              <output id="sum" aria-live="polite"></output>
             </div>
             <button class="primary btn">
-              Отправить в WhatsApp
+              Открыть WhatsApp
               <svg
                 aria-hidden="true"
                 class="arrow-up-right"
-                class="lucide lucide-arrow-up-right"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -527,8 +578,8 @@
                 <path d="M7 17 17 7" />
               </svg></button
             ><small
-              >Отправьте готовое сообщение в WhatsApp. Бронь действует после
-              подтверждения администратором.</small
+              >В чате нажмите «Отправить». Нет WhatsApp?
+              <a href="tel:+79652677033">Позвоните в клуб</a>.</small
             >
           </form>
         </div>
@@ -544,7 +595,6 @@
               ><svg
                 aria-hidden="true"
                 class="phone"
-                class="lucide lucide-phone"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -567,7 +617,6 @@
                 <svg
                   aria-hidden="true"
                   class="arrow-up-right"
-                  class="lucide lucide-arrow-up-right"
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
                   height="24"
@@ -589,7 +638,6 @@
                 <svg
                   aria-hidden="true"
                   class="arrow-up-right"
-                  class="lucide lucide-arrow-up-right"
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
                   height="24"
@@ -613,7 +661,6 @@
               ><svg
                 aria-hidden="true"
                 class="map-pin"
-                class="lucide lucide-map-pin"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -643,5 +690,14 @@
     <footer class="wrap">
       <a class="logo" href="#top">PING</a><a href="#top">Наверх ↑</a>
     </footer>
+    <div class="dock" role="navigation" aria-label="Быстрые действия">
+      <a href="tel:+79652677033">Позвонить</a
+      ><a
+        href="https://yandex.ru/maps/213/moscow/?text=Москва%20улица%20Фотиевой%203"
+        target="_blank"
+        rel="noopener"
+        >На карте</a
+      ><a href="#book" class="primary">Запросить бронь</a>
+    </div>
   </body>
 </html>
